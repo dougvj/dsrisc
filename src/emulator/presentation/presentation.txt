@@ -1,0 +1,7 @@
+TEXT 10 10 Computer Architecture and its Evolution
+TEXT 10 300 The Motorola XC68000 Microprocessor from 1979
+IMAGE 100 600 ./XC68000.agr.jpg
+IMAGE 1200 100 ./m68k.jpg
+PAUSE
+CLEAR
+TEXT 10 10 The Intel 4004 Microprocessor from 1971

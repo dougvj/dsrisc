@@ -1,93 +1,141 @@
-# dsrisc
+# Doug's Simple RISC
+
+This is a very simple 32-bit RISC architecture for educational purposes
+
+## Specification
+
+### Registers
+THere are 32 general purpose registers, R0-R31. There are no special purpose registers, although
+by convention R31 is used as the link register for function calls and R30 is used as the stack pointer,
+sp and lr are just aliases for these registers.
 
 
+### Instruction Format
+Intructions are 16 bits long. There are 3 instruction formats, the first is
+a 3 bit opcode followed by a 5 bit destination register and an 8 bit immediate value.
+There are only two instructions in this format, load immediate and load from PC-relative address.
 
-## Getting started
+The second format is a 6 bit opcode followed by a 5 bit destination register and a 5 bit source register or immediate value. THis is the overwhelming majority of instructions
 
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
+The final format is a 6 bit opcode followed by a 10 bit immediate value. This is used for unconditional jumps.
 
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
 
-## Add your files
+#### Specialized Load Instructions
 
-- [ ] [Create](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#create-a-file) or [upload](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#upload-a-file) files
-- [ ] [Add files using the command line](https://docs.gitlab.com/ee/gitlab-basics/add-file.html#add-a-file-using-the-command-line) or push an existing Git repository with the following command:
+There are two specialized load instructions that use only 3 bits for the opcode,
+allowing for a larger immediate value. 110 is load immediate followed by
+a 4-bit register and a 9-bit immediate value:
 
-```
-cd existing_repo
-git remote add origin https://git.bn-i.net/dougvj/dsrisc.git
-git branch -M main
-git push -uf origin main
-```
+Load immediate:
+LD- 110rrrrriiiiiiii
+Where rrrrr is the destination register and iiiiiiii is a signed 8-bit immediate value (-128 to +127), so the result is always sign-extended to 32 bits
+Load from PC-relative address:
+LD - 111rrrrriiiiiiii
+Where rrrrr is the destination register and iiiiiiii is a signed 8-bit displacement value (-128 to +127). The effective load address is calculated as the current PC + (immediate value * 4).
 
-## Integrate with your tools
+Note that this effectively leaves 48 opcodes for other instructions, since the
+first 2 bits at 11 blocks off 16 opcodes in the 6-bit opcode space.
 
-- [ ] [Set up project integrations](https://git.bn-i.net/dougvj/dsrisc/-/settings/integrations)
+The rest of the instructions are in this format:
+ooooooaaaaabbbbb
+Where oooooo is the 6-bit opcode (exluding a leading 0b11 for the above loads), aaaaa is a 5-bit destination register, and bbbbb is a 5-bit source register or immediate value and occasionally another destination register.
 
-## Collaborate with your team
+### Special Instructions
 
-- [ ] [Invite team members and collaborators](https://docs.gitlab.com/ee/user/project/members/)
-- [ ] [Create a new merge request](https://docs.gitlab.com/ee/user/project/merge_requests/creating_merge_requests.html)
-- [ ] [Automatically close issues from merge requests](https://docs.gitlab.com/ee/user/project/issues/managing_issues.html#closing-issues-automatically)
-- [ ] [Enable merge request approvals](https://docs.gitlab.com/ee/user/project/merge_requests/approvals/)
-- [ ] [Set auto-merge](https://docs.gitlab.com/ee/user/project/merge_requests/merge_when_pipeline_succeeds.html)
+0x00: 000000xxxxxxxxxx - ILL: Illegal instruction. This instruction causes an illegal instruction exception and will always be so, 0s are never a valid instruction.
 
-## Test and Deploy
+### Load/Store + Stack + System Instructions
 
-Use the built-in continuous integration in GitLab.
+0x01: 0000010000000000 - RETI Return from interrupt or syscall. This instruction restores the PC from the Interrupt Link Register (ILR).
+0x02: 000010aaaaabbbbb - LD Load long word from memory address in register bbbb into register aaaa
+0x04: 000100aaaaabbbbb - LD.W Load unsigned word from memory address in register bbbb into register aaaa
+0x06: 000110aaaaabbbbb - LD.B Load unsigned byte from memory address in register bbbb into register aaaa
+0x08: 001000aaaaabbbbb - LD.SW Load word from memory address in register b into register a and sign extned (so the register is sign-extended)
+0x09: 001001aaaaabbbbb - LD.SB signed byte from memory address in register b into register a (so the register is sign-extended)
+0x03: 000011aaaaabbbbb - ST Store long word from register aaaa into memory address in register bbbb
+0x05: 000101aaaaabbbbb - ST.W Store unsigned word from register aaaa into memory address in register bbbb
+0x07: 000111aaaaabbbbb - ST.B Store byte from register a into memory address in register b
+0x0A: 001010aaaaabbbbb - PUSH: Store contents of register aaaaa onto the location pointed to bbbbb and decrement bbbbb by 4
+0x0B: 001011aaaaabbbbb - POP: Increment bbbbb by 4 and load contents from the location pointed to by bbbbb into register aaaaa
+0x0C: 001100aaaaammmmm - MOVM Move value from machine register mmmmm to register aaaaa (machine registers are M0-M31
+        and include interrupt control, vector table base, etc)
+0x0D: 001101aaaaammmmm - MOVM Move value from register aaaaa to machine register mmmmm (machine registers are M0-M31)
+0x0E: 001110iiiiiiiiii - SYSCALL: Perform a system call with the 10-bit syscall immediate value iiiiiiii.
+0x0F: 00111100000bbbbb - SYSCALL: Perform a system call with the syscall number in register bbbbb. Only the lower 8-bits are used.
 
-- [ ] [Get started with GitLab CI/CD](https://docs.gitlab.com/ee/ci/quick_start/index.html)
-- [ ] [Analyze your code for known vulnerabilities with Static Application Security Testing (SAST)](https://docs.gitlab.com/ee/user/application_security/sast/)
-- [ ] [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/ee/topics/autodevops/requirements.html)
-- [ ] [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/ee/user/clusters/agent/)
-- [ ] [Set up protected environments](https://docs.gitlab.com/ee/ci/environments/protected_environments.html)
+#### ALU Instructions
 
-***
+0x20: 100000aaaaabbbbb - ADD: Add contents of register bbbbb to register aaaaa, store result in register aaaaa
+0x28: 101000aaaaaiiiii - ADD: Add immediate value in lower 5 bits of bbbbb to register aaaaa, store result in register aaaaa
+0x21: 100001aaaaabbbbb - SUB: Subtract contents of register bbbbb from register aaaaa, store result in register aaaaa
+0x29: 101001aaaaaiiiii - SUB: Subtract immediate value in lower 5 bits of bbbbb from register aaaaa, store result in register aaaaa
+0x22: 100010aaaaabbbbb - AND: Bitwise AND contents of register bbbbb with register aaaaa, store result in register aaaaa
+0x2A: 101010aaaaabbbbb - AND: Bitwise AND contents of immediate value in lower 5 bits of bbbbb with register aaaaa, store result in register aaaaa
+0x23: 100011aaaaabbbbb - OR: Bitwise OR contents of register bbbbb with register aaaaa, store result in register aaaaa
+0x24: 100100aaaaabbbbb - XOR: Bitwise XOR contents of register bbbbb with register aaaaa, store result in register aaaaa
+0x25: 100101aaaaabbbbb - NOT: Bitwise NOT contents of register bbbbb, store result in register aaaaa
+0x26: 100110aaaaabbbbb - SHL: Shift contents of register aaaaa left by number of bits specified in lower 5 bits of register bbbbb, store result in register aaaaa
+0x2E: 101110aaaaaiiiii - SHL: Shift contents of register aaaaa left by immediate value in lower 5 bits of bbbbb, store result in register aaaaa
+0x27: 100111aaaaabbbbb - SHR: Shift contents of register aaaaa right by number of bits specified in lower 5 bits of register bbbbb, store result in register aaaaa
+0x2F: 101111aaaaaiiiii - SHR: Shift contents of register aaaaa right by immediate value in lower 5 bits of bbbbb, store result in register aaaaa
+0x2B: 101010aaaaabbbbb - MUL: Multiply contents of register aaaaa by register bbbbb, store the upper 32 bits of the result in register aaaaa and the lower 32 bits in register bbbbb
+0x2C: 101011aaaaabbbbb - DIV: Divide contents of register aaaaa by register bbbbb, store quotient in register aaaaa and the remainder in register bbbbb
+0x2D: 101101aaaaabbbbb - MOV: Move contents of register bbbbb to register aaaaa
 
-# Editing this README
+#### Control Flow Instructions
 
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thanks to [makeareadme.com](https://www.makeareadme.com/) for this template.
+0x10: 010000aaaaabbbbb - BZ: Branch to address in register bbbbb if register aaaaa is zero
+0x18: 011000aaaaaiiiii - BZ: Branch to PC + (immediate value * 2) if register aaaaa is zero. The immediate value is a signed 5-bit value specified by iiiii.
+0x11: 010001aaaaabbbbb - BNZ: Branch to address in register bbbbb if register aaaaa is not zero
+0x19: 011001aaaaaiiiii - BNZ: Branch to PC + (immediate value * 2) if register aaaaa is not zero. The immediate value is a signed 5-bit value specified by iiiii.
+0x12: 010010aaaaabbbbb - BLT: Branch to address in register bbbbb if register aaaaa is less than zero (signed)
+0x1A: 011010aaaaaiiiii - BLT: Branch to PC + (immediate value * 2) if register aaaaa is less than zero (signed). The immediate value is a signed 5-bit value specified by iiiii.
+0x13: 010011aaaaabbbbb - BGT: Branch to address in register bbbbb if register aaaaa is greater than zero (signed)
+0x1B: 011011aaaaaiiiii - BGT: Branch to PC + (immediate value * 2) if register aaaaa is greater than zero (signed). The immediate value is a signed 5-bit value specified by iiiii.
+0x14: 010100aaaaabbbbb - BLE: Branch to address in register bbbbb if register aaaaa is less than or equal to zero (signed)
+0x1C: 011100aaaaaiiiii - BLE: Branch to PC + (immediate value * 2) if register aaaaa is less than or equal to zero (signed). The immediate value is a signed 5-bit value specified by iiiii.
+0x15: 010101aaaaabbbbb - BGE: Branch to address in register bbbbb if register aaaaa is greater than or equal to zero (signed)
+0x1D: 011101aaaaaiiiii - BGE: Branch to PC + (immediate value * 2) if register aaaaa is greater than or equal to zero (signed). The immediate value is a signed 5-bit value specified by iiiii.
+0x16: 01011000000bbbbb - JMP/RET: Unconditional jump to address in register bbbbb (also can be used for a subroutine return)
+0x1E: 011110iiiiiiiiii - JMP: Unconditional jump to PC + (immediate value * 2). The immediate value is a signed 10-bit value specified by iiiiiiiiii.
+0x17: 010111aaaaabbbbb - CALL: Jump to address in register bbbbb and link return address in register aaaaa
+0x1F: 011111aaaaaiiiii - CALL: Jump to PC + (immediate value * 2) and link return address in register aaaaa. The immediate value is a signed 5-bit value specified by iiiii
 
-## Suggestions for a good README
+### Exceptions and Interrupts
+There are 32 architectural exceptions which are the first 32 interrupt vectors. These include:
+0: Reset
+1: Instruction Fault
+2: Data Fault
+3: Illegal Instruction
+4: Divide by Zero
+5: Invalid Interrupt
+6: Invalid Syscall
 
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
+The rest are reserved for future use.
 
-## Name
-Choose a self-explaining name for your project.
+There are 32 architectural interrupts starting at vector number 32. Each interrupt has a corresponding bit in the Interrupt Enable Register (IER).
+When an interrupt is triggered, if its corresponding bit in the IER is set, the CPU will save the current PC to the Interrupt Link Register (ILR) and jump to the address specified in the Interrupt Vector Table (IVT).
+The IVT base address is stored in the Interrupt Vector Base Register (IVBR), and each interrupt's handler address is located at an offset of 4 bytes from the base address (i.e., IVBR + (interrupt_number * 4)).
 
-## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
+It is the responsibility of the interrupt handler to save and restore any registers it uses, as well as to clear the interrupt condition if necessary. Which register is the stack pointer is not defined by the architecture,
+but must be agreed upon by user software and the operating system's interrupt handlers.
 
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
+### Syscalls
 
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
+Syscalls are similar to interrupts, but are triggered by the SYSCALL instruction. There are two SYSCALL instructions: one that takes an 10-bit immediate value and one that takes the syscall number from a register.
+When a SYSCALL is executed, the CPU saves the current PC to the ILR and jumps to the address specified in the Syscall Vector Table (SVT)
 
-## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
+It is the responsibility of the syscall handler to save and restore any registers it uses, as well has properly handle any ABI conventions for passing arguments and returning values.
 
-## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
+### Machine Registers
 
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
+There are 32 machine registers, M0-M31. These are accessed using the MOVM instruction.
 
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
-
-## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
-
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
-
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
-
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
-
-## License
-For open source projects, say how it is licensed.
-
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
+#### Machine Register List
+M0: Interrupt Enable Register (IER) - Controls the enabling/disabling of interrupts. Each bit corresponds to a specific interrupt line.
+M1: Interrupt Vector Base Register (IVBR) - Holds the base address for the interrupt vector table.
+M2: Interrupt Vector Limit Register (IVLR) - Holds the limit address for the interrupt vector table, defining the maximum valid address for interrupt vectors.
+M3: Syscall Vector Base Register (SVBR) - Holds the base address for the syscall vector table.
+M4: Syscall Vector Limit Register (SVLR) - Holds the limit address for the syscall vector table, defining the maximum valid address for syscall vectors. If a syscall is outside this range we
+M5: Interrupt Link Register (ILR) - Used to store the return address when an interrupt is serviced.
+M6: Fault Address Register (FAR) - Holds the address that caused a fault. The faulting instruction can be found in the ILR.

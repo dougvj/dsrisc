@@ -1,0 +1,38 @@
+[
+  {
+    "arguments": [
+      "/usr/bin/gcc",
+      "-Wall",
+      "-I../common",
+      "-I../assembler",
+      "-g",
+      "-fsanitize=address",
+      "-fno-omit-frame-pointer",
+      "-c",
+      "-o",
+      "build/debug/emulator.o",
+      "emulator.c"
+    ],
+    "directory": "/home/dougvj/devel/personal/dsrisc/src/emulator",
+    "file": "/home/dougvj/devel/personal/dsrisc/src/emulator/emulator.c",
+    "output": "/home/dougvj/devel/personal/dsrisc/src/emulator/build/debug/emulator.o"
+  },
+  {
+    "arguments": [
+      "/usr/bin/gcc",
+      "-Wall",
+      "-I../common",
+      "-I../assembler",
+      "-g",
+      "-fsanitize=address",
+      "-fno-omit-frame-pointer",
+      "-c",
+      "-o",
+      "build/debug/main.o",
+      "main.c"
+    ],
+    "directory": "/home/dougvj/devel/personal/dsrisc/src/emulator",
+    "file": "/home/dougvj/devel/personal/dsrisc/src/emulator/main.c",
+    "output": "/home/dougvj/devel/personal/dsrisc/src/emulator/build/debug/main.o"
+  }
+]
