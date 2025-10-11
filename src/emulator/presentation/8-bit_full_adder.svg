@@ -1,0 +1,166 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Generator: Adobe Illustrator 23.0.2, SVG Export Plug-In . SVG Version: 6.00 Build 0)  -->
+<svg version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="0 0 864 288" style="enable-background:new 0 0 864 288;" xml:space="preserve">
+<style type="text/css">
+	.st0{fill:none;stroke:#000000;stroke-width:2;stroke-miterlimit:10;}
+	.st1{fill:none;}
+	.st2{font-family:'MyriadPro-Regular';}
+	.st3{font-size:12px;}
+	.st4{font-size:8px;}
+	.st5{fill:none;stroke:#000000;stroke-miterlimit:10;}
+</style>
+<g>
+	<g>
+		<g>
+			<rect x="774" y="107.76" class="st0" width="72" height="72"/>
+			<rect x="774" y="135.88" class="st1" width="72" height="15.63"/>
+			<text transform="matrix(1 0 0 1 783.3481 144.4042)" class="st2 st3">Half Adder</text>
+			<text transform="matrix(1 0 0 1 820.9065 175.1404)"><tspan x="0" y="0" class="st2 st3">S</tspan><tspan x="5.92" y="0" class="st2 st4">0</tspan></text>
+			<text transform="matrix(1 0 0 1 802.7725 119.9038)"><tspan x="0" y="0" class="st2 st3">B</tspan><tspan x="6.5" y="0" class="st2 st4">0</tspan></text>
+			<text transform="matrix(1 0 0 1 782.2687 119.9035)"><tspan x="0" y="0" class="st2 st3">A</tspan><tspan x="7.34" y="0" class="st2 st4">0</tspan></text>
+			<text transform="matrix(1 0 0 1 781.9344 175.1403)"><tspan x="0" y="0" class="st2 st3">C</tspan><tspan x="6.96" y="0" class="st2 st4">out 0</tspan></text>
+		</g>
+		<polyline class="st5" points="794.04,179.76 794.04,197.4 756.39,197.4 756.39,94.35 720.11,94.35 720.11,107.76   "/>
+		<line class="st5" x1="825.92" y1="179.76" x2="825.92" y2="249.87"/>
+		<line class="st5" x1="786.07" y1="107.76" x2="786.07" y2="31.96"/>
+		<line class="st5" x1="808.08" y1="107.76" x2="808.08" y2="31.96"/>
+	</g>
+	<g>
+		<g>
+			<rect x="666" y="107.76" class="st0" width="72" height="72"/>
+			<rect x="666" y="135.88" class="st1" width="72" height="15.63"/>
+			<text transform="matrix(1 0 0 1 676.2603 144.4042)" class="st2 st3">Full Adder</text>
+			<text transform="matrix(1 0 0 1 712.9065 175.1404)"><tspan x="0" y="0" class="st2 st3">S</tspan><tspan x="5.92" y="0" class="st2 st4">1</tspan></text>
+			<text transform="matrix(1 0 0 1 694.7725 119.9038)"><tspan x="0" y="0" class="st2 st3">B</tspan><tspan x="6.5" y="0" class="st2 st4">1</tspan></text>
+			<text transform="matrix(1 0 0 1 674.2687 119.9035)"><tspan x="0" y="0" class="st2 st3">A</tspan><tspan x="7.34" y="0" class="st2 st4">1</tspan></text>
+			<text transform="matrix(1 0 0 1 673.9344 175.1403)"><tspan x="0" y="0" class="st2 st3">C</tspan><tspan x="6.96" y="0" class="st2 st4">out 1</tspan></text>
+			<text transform="matrix(1 0 0 1 712.228 119.9036)"><tspan x="0" y="0" class="st2 st3">C</tspan><tspan x="6.96" y="0" class="st2 st4">in 1</tspan></text>
+		</g>
+		<polyline class="st5" points="686.04,179.76 686.04,197.4 648.39,197.4 648.39,94.35 612.11,94.35 612.11,107.76   "/>
+		<line class="st5" x1="717.92" y1="179.76" x2="717.92" y2="249.87"/>
+		<line class="st5" x1="678.07" y1="107.76" x2="678.07" y2="31.96"/>
+		<line class="st5" x1="700.08" y1="107.76" x2="700.08" y2="31.96"/>
+	</g>
+	<g>
+		<g>
+			<rect x="558" y="107.76" class="st0" width="72" height="72"/>
+			<rect x="558" y="135.88" class="st1" width="72" height="15.63"/>
+			<text transform="matrix(1 0 0 1 568.2603 144.4042)" class="st2 st3">Full Adder</text>
+			<text transform="matrix(1 0 0 1 604.9065 175.1404)"><tspan x="0" y="0" class="st2 st3">S</tspan><tspan x="5.92" y="0" class="st2 st4">2</tspan></text>
+			<text transform="matrix(1 0 0 1 586.7725 119.9038)"><tspan x="0" y="0" class="st2 st3">B</tspan><tspan x="6.5" y="0" class="st2 st4">2</tspan></text>
+			<text transform="matrix(1 0 0 1 566.2687 119.9035)"><tspan x="0" y="0" class="st2 st3">A</tspan><tspan x="7.34" y="0" class="st2 st4">2</tspan></text>
+			<text transform="matrix(1 0 0 1 565.9344 175.1403)"><tspan x="0" y="0" class="st2 st3">C</tspan><tspan x="6.96" y="0" class="st2 st4">out 2</tspan></text>
+			<text transform="matrix(1 0 0 1 604.228 119.9036)"><tspan x="0" y="0" class="st2 st3">C</tspan><tspan x="6.96" y="0" class="st2 st4">in 2</tspan></text>
+		</g>
+		<polyline class="st5" points="578.04,179.76 578.04,197.4 540.39,197.4 540.39,94.35 504.11,94.35 504.11,107.76   "/>
+		<line class="st5" x1="609.92" y1="179.76" x2="609.92" y2="249.87"/>
+		<line class="st5" x1="570.07" y1="107.76" x2="570.07" y2="31.96"/>
+		<line class="st5" x1="592.08" y1="107.76" x2="592.08" y2="31.96"/>
+	</g>
+	<g>
+		<g>
+			<rect x="450" y="107.76" class="st0" width="72" height="72"/>
+			<rect x="450" y="135.88" class="st1" width="72" height="15.63"/>
+			<text transform="matrix(1 0 0 1 460.2603 144.4042)" class="st2 st3">Full Adder</text>
+			<text transform="matrix(1 0 0 1 496.9065 175.1404)"><tspan x="0" y="0" class="st2 st3">S</tspan><tspan x="5.92" y="0" class="st2 st4">3</tspan></text>
+			<text transform="matrix(1 0 0 1 478.7725 119.9038)"><tspan x="0" y="0" class="st2 st3">B</tspan><tspan x="6.5" y="0" class="st2 st4">3</tspan></text>
+			<text transform="matrix(1 0 0 1 458.2687 119.9035)"><tspan x="0" y="0" class="st2 st3">A</tspan><tspan x="7.34" y="0" class="st2 st4">3</tspan></text>
+			<text transform="matrix(1 0 0 1 457.9344 175.1403)"><tspan x="0" y="0" class="st2 st3">C</tspan><tspan x="6.96" y="0" class="st2 st4">out 3</tspan></text>
+			<text transform="matrix(1 0 0 1 496.228 119.9036)"><tspan x="0" y="0" class="st2 st3">C</tspan><tspan x="6.96" y="0" class="st2 st4">in 3</tspan></text>
+		</g>
+		<polyline class="st5" points="470.04,179.76 470.04,197.4 432.39,197.4 432.39,94.35 396.11,94.35 396.11,107.76   "/>
+		<line class="st5" x1="501.92" y1="179.76" x2="501.92" y2="249.87"/>
+		<line class="st5" x1="462.07" y1="107.76" x2="462.07" y2="31.96"/>
+		<line class="st5" x1="484.08" y1="107.76" x2="484.08" y2="31.96"/>
+	</g>
+	<g>
+		<g>
+			<rect x="342" y="107.76" class="st0" width="72" height="72"/>
+			<rect x="342" y="135.88" class="st1" width="72" height="15.63"/>
+			<text transform="matrix(1 0 0 1 352.2603 144.4042)" class="st2 st3">Full Adder</text>
+			<text transform="matrix(1 0 0 1 388.9065 175.1404)"><tspan x="0" y="0" class="st2 st3">S</tspan><tspan x="5.92" y="0" class="st2 st4">4</tspan></text>
+			<text transform="matrix(1 0 0 1 370.7725 119.9038)"><tspan x="0" y="0" class="st2 st3">B</tspan><tspan x="6.5" y="0" class="st2 st4">4</tspan></text>
+			<text transform="matrix(1 0 0 1 350.2687 119.9035)"><tspan x="0" y="0" class="st2 st3">A</tspan><tspan x="7.34" y="0" class="st2 st4">4</tspan></text>
+			<text transform="matrix(1 0 0 1 349.9344 175.1403)"><tspan x="0" y="0" class="st2 st3">C</tspan><tspan x="6.96" y="0" class="st2 st4">out 4</tspan></text>
+			<text transform="matrix(1 0 0 1 388.228 119.9036)"><tspan x="0" y="0" class="st2 st3">C</tspan><tspan x="6.96" y="0" class="st2 st4">in 4</tspan></text>
+		</g>
+		<polyline class="st5" points="362.04,179.76 362.04,197.4 324.39,197.4 324.39,94.35 288.11,94.35 288.11,107.76   "/>
+		<line class="st5" x1="393.92" y1="179.76" x2="393.92" y2="249.87"/>
+		<line class="st5" x1="354.07" y1="107.76" x2="354.07" y2="31.96"/>
+		<line class="st5" x1="376.08" y1="107.76" x2="376.08" y2="31.96"/>
+	</g>
+	<g>
+		<g>
+			<rect x="234" y="107.76" class="st0" width="72" height="72"/>
+			<rect x="234" y="135.88" class="st1" width="72" height="15.63"/>
+			<text transform="matrix(1 0 0 1 244.2603 144.4042)" class="st2 st3">Full Adder</text>
+			<text transform="matrix(1 0 0 1 280.9065 175.1404)"><tspan x="0" y="0" class="st2 st3">S</tspan><tspan x="5.92" y="0" class="st2 st4">5</tspan></text>
+			<text transform="matrix(1 0 0 1 262.7725 119.9038)"><tspan x="0" y="0" class="st2 st3">B</tspan><tspan x="6.5" y="0" class="st2 st4">5</tspan></text>
+			<text transform="matrix(1 0 0 1 242.2687 119.9035)"><tspan x="0" y="0" class="st2 st3">A</tspan><tspan x="7.34" y="0" class="st2 st4">5</tspan></text>
+			<text transform="matrix(1 0 0 1 241.9344 175.1403)"><tspan x="0" y="0" class="st2 st3">C</tspan><tspan x="6.96" y="0" class="st2 st4">out 5</tspan></text>
+			<text transform="matrix(1 0 0 1 280.228 119.9036)"><tspan x="0" y="0" class="st2 st3">C</tspan><tspan x="6.96" y="0" class="st2 st4">in 5</tspan></text>
+		</g>
+		<polyline class="st5" points="254.04,179.76 254.04,197.4 216.39,197.4 216.39,94.35 180.11,94.35 180.11,107.76   "/>
+		<line class="st5" x1="285.92" y1="179.76" x2="285.92" y2="249.87"/>
+		<line class="st5" x1="246.07" y1="107.76" x2="246.07" y2="31.96"/>
+		<line class="st5" x1="268.08" y1="107.76" x2="268.08" y2="31.96"/>
+	</g>
+	<g>
+		<g>
+			<rect x="126" y="107.76" class="st0" width="72" height="72"/>
+			<rect x="126" y="135.88" class="st1" width="72" height="15.63"/>
+			<text transform="matrix(1 0 0 1 136.2603 144.4042)" class="st2 st3">Full Adder</text>
+			<text transform="matrix(1 0 0 1 172.9065 175.1404)"><tspan x="0" y="0" class="st2 st3">S</tspan><tspan x="5.92" y="0" class="st2 st4">6</tspan></text>
+			<text transform="matrix(1 0 0 1 154.7725 119.9038)"><tspan x="0" y="0" class="st2 st3">B</tspan><tspan x="6.5" y="0" class="st2 st4">6</tspan></text>
+			<text transform="matrix(1 0 0 1 134.2687 119.9035)"><tspan x="0" y="0" class="st2 st3">A</tspan><tspan x="7.34" y="0" class="st2 st4">6</tspan></text>
+			<text transform="matrix(1 0 0 1 133.9344 175.1403)"><tspan x="0" y="0" class="st2 st3">C</tspan><tspan x="6.96" y="0" class="st2 st4">out 6</tspan></text>
+			<text transform="matrix(1 0 0 1 172.228 119.9036)"><tspan x="0" y="0" class="st2 st3">C</tspan><tspan x="6.96" y="0" class="st2 st4">in 6</tspan></text>
+		</g>
+		<polyline class="st5" points="146.04,179.76 146.04,197.4 108.39,197.4 108.39,94.35 72.11,94.35 72.11,107.76   "/>
+		<line class="st5" x1="177.92" y1="179.76" x2="177.92" y2="249.87"/>
+		<line class="st5" x1="138.07" y1="107.76" x2="138.07" y2="31.96"/>
+		<line class="st5" x1="160.08" y1="107.76" x2="160.08" y2="31.96"/>
+	</g>
+	<g>
+		<g>
+			<rect x="18" y="107.76" class="st0" width="72" height="72"/>
+			<rect x="18" y="135.88" class="st1" width="72" height="15.63"/>
+			<text transform="matrix(1 0 0 1 28.2602 144.4042)" class="st2 st3">Full Adder</text>
+			<text transform="matrix(1 0 0 1 64.9065 175.1404)"><tspan x="0" y="0" class="st2 st3">S</tspan><tspan x="5.92" y="0" class="st2 st4">7</tspan></text>
+			<text transform="matrix(1 0 0 1 46.7725 119.9038)"><tspan x="0" y="0" class="st2 st3">B</tspan><tspan x="6.5" y="0" class="st2 st4">7</tspan></text>
+			<text transform="matrix(1 0 0 1 26.2687 119.9035)"><tspan x="0" y="0" class="st2 st3">A</tspan><tspan x="7.34" y="0" class="st2 st4">7</tspan></text>
+			<text transform="matrix(1 0 0 1 802.7725 29.9038)"><tspan x="0" y="0" class="st2 st3">B</tspan><tspan x="6.5" y="0" class="st2 st4">0</tspan></text>
+			<text transform="matrix(1 0 0 1 782.2687 29.9035)"><tspan x="0" y="0" class="st2 st3">A</tspan><tspan x="7.34" y="0" class="st2 st4">0</tspan></text>
+			<text transform="matrix(1 0 0 1 694.7725 29.9038)"><tspan x="0" y="0" class="st2 st3">B</tspan><tspan x="6.5" y="0" class="st2 st4">1</tspan></text>
+			<text transform="matrix(1 0 0 1 674.2687 29.9035)"><tspan x="0" y="0" class="st2 st3">A</tspan><tspan x="7.34" y="0" class="st2 st4">1</tspan></text>
+			<text transform="matrix(1 0 0 1 586.7725 29.9038)"><tspan x="0" y="0" class="st2 st3">B</tspan><tspan x="6.5" y="0" class="st2 st4">2</tspan></text>
+			<text transform="matrix(1 0 0 1 566.2687 29.9035)"><tspan x="0" y="0" class="st2 st3">A</tspan><tspan x="7.34" y="0" class="st2 st4">2</tspan></text>
+			<text transform="matrix(1 0 0 1 478.7725 29.9038)"><tspan x="0" y="0" class="st2 st3">B</tspan><tspan x="6.5" y="0" class="st2 st4">3</tspan></text>
+			<text transform="matrix(1 0 0 1 458.2687 29.9035)"><tspan x="0" y="0" class="st2 st3">A</tspan><tspan x="7.34" y="0" class="st2 st4">3</tspan></text>
+			<text transform="matrix(1 0 0 1 370.7725 29.9038)"><tspan x="0" y="0" class="st2 st3">B</tspan><tspan x="6.5" y="0" class="st2 st4">4</tspan></text>
+			<text transform="matrix(1 0 0 1 350.2687 29.9035)"><tspan x="0" y="0" class="st2 st3">A</tspan><tspan x="7.34" y="0" class="st2 st4">4</tspan></text>
+			<text transform="matrix(1 0 0 1 262.7725 29.9038)"><tspan x="0" y="0" class="st2 st3">B</tspan><tspan x="6.5" y="0" class="st2 st4">5</tspan></text>
+			<text transform="matrix(1 0 0 1 242.2687 29.9035)"><tspan x="0" y="0" class="st2 st3">A</tspan><tspan x="7.34" y="0" class="st2 st4">5</tspan></text>
+			<text transform="matrix(1 0 0 1 154.7725 29.9038)"><tspan x="0" y="0" class="st2 st3">B</tspan><tspan x="6.5" y="0" class="st2 st4">6</tspan></text>
+			<text transform="matrix(1 0 0 1 134.2687 29.9035)"><tspan x="0" y="0" class="st2 st3">A</tspan><tspan x="7.34" y="0" class="st2 st4">6</tspan></text>
+			<text transform="matrix(1 0 0 1 46.7725 29.9038)"><tspan x="0" y="0" class="st2 st3">B</tspan><tspan x="6.5" y="0" class="st2 st4">7</tspan></text>
+			<text transform="matrix(1 0 0 1 26.2687 29.9035)"><tspan x="0" y="0" class="st2 st3">A</tspan><tspan x="7.34" y="0" class="st2 st4">7</tspan></text>
+			<text transform="matrix(1 0 0 1 33.0286 175.1403)"><tspan x="0" y="0" class="st2 st3">S</tspan><tspan x="5.92" y="0" class="st2 st4">8</tspan></text>
+			<text transform="matrix(1 0 0 1 820.9065 265.1404)"><tspan x="0" y="0" class="st2 st3">S</tspan><tspan x="5.92" y="0" class="st2 st4">0</tspan></text>
+			<text transform="matrix(1 0 0 1 712.9065 265.1404)"><tspan x="0" y="0" class="st2 st3">S</tspan><tspan x="5.92" y="0" class="st2 st4">1</tspan></text>
+			<text transform="matrix(1 0 0 1 604.9065 265.1404)"><tspan x="0" y="0" class="st2 st3">S</tspan><tspan x="5.92" y="0" class="st2 st4">2</tspan></text>
+			<text transform="matrix(1 0 0 1 496.9065 265.1404)"><tspan x="0" y="0" class="st2 st3">S</tspan><tspan x="5.92" y="0" class="st2 st4">3</tspan></text>
+			<text transform="matrix(1 0 0 1 388.9065 265.1404)"><tspan x="0" y="0" class="st2 st3">S</tspan><tspan x="5.92" y="0" class="st2 st4">4</tspan></text>
+			<text transform="matrix(1 0 0 1 280.9065 265.1404)"><tspan x="0" y="0" class="st2 st3">S</tspan><tspan x="5.92" y="0" class="st2 st4">5</tspan></text>
+			<text transform="matrix(1 0 0 1 172.9065 265.1404)"><tspan x="0" y="0" class="st2 st3">S</tspan><tspan x="5.92" y="0" class="st2 st4">6</tspan></text>
+			<text transform="matrix(1 0 0 1 64.9065 265.1404)"><tspan x="0" y="0" class="st2 st3">S</tspan><tspan x="5.92" y="0" class="st2 st4">7</tspan></text>
+			<text transform="matrix(1 0 0 1 33.0286 265.1403)"><tspan x="0" y="0" class="st2 st3">S</tspan><tspan x="5.92" y="0" class="st2 st4">8</tspan></text>
+			<text transform="matrix(1 0 0 1 64.228 119.9036)"><tspan x="0" y="0" class="st2 st3">C</tspan><tspan x="6.96" y="0" class="st2 st4">in 7</tspan></text>
+		</g>
+		<line class="st5" x1="38.04" y1="179.76" x2="38.04" y2="249.87"/>
+		<line class="st5" x1="69.92" y1="179.76" x2="69.92" y2="249.87"/>
+		<line class="st5" x1="30.07" y1="107.76" x2="30.07" y2="31.96"/>
+		<line class="st5" x1="52.08" y1="107.76" x2="52.08" y2="31.96"/>
+	</g>
+</g>
+</svg>

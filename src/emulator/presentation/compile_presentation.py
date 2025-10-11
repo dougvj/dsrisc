@@ -52,11 +52,11 @@ class Img():
         img = img.convert("RGB")
         pal = img.quantize(colors=256, method=Image.LIBIMAGEQUANT)
         #pal = img.quantize(colors=256, method=Image.FASTOCTREE)
-        if sizex is None:
-            sizex = pal.size[0]
-        if sizey is None:
-            sizey = pal.size[1]
-        pal = pal.resize((sizex, sizey))
+        if sizex and sizey is None:
+            ratio = pal.width / pal.height
+            sizey = int(sizex / ratio)
+        if sizex and sizey:
+            pal = pal.resize((sizex, sizey))
         #pal.save("" + os.path.basename(path) + ".debug.png")
         self.pal_img = pal
         self.x = x
@@ -140,28 +140,66 @@ class Finished():
 with open("presentation.txt", "r") as fp:
     lines = fp.readlines()
 commands = []
+count = 0
+line_count = 0
 for line in lines:
-    line = line.strip()
-    if line.startswith("TEXT"):
+    count += 1
+    try:
+        line = line.strip()
         parts = line.split(" ")
-        x = int(parts[1])
-        y = int(parts[2])
-        text = " ".join(parts[3:])
-        commands.append(Text(text, x, y))
-    elif line.startswith("IMAGE"):
-        parts = line.split(" ", 3)
-        x = int(parts[1])
-        y = int(parts[2])
-        path = parts[3]
-        commands.append(Img(path, x, y))
-    elif line.startswith("CLEAR"):
-        commands.append(Clear())
-    elif line.startswith("PAUSE"):
-        commands.append(Pause())
-    elif line.startswith("#") or line == "":
-        continue
-    else:
-        print(f"Unknown command: {line}")
+        # Filter emtpy parts and trim whitespace
+        parts = [p.strip() for p in parts if p.strip() != '']
+        if len(parts) == 0:
+            continue
+        if parts[0] == "#":
+            continue
+        cmd = parts[0]
+        cmd = cmd.upper()
+        if cmd == "TEXT":
+            x = int(parts[1])
+            y = int(parts[2])
+            text = " ".join(parts[3:])
+            commands.append(Text(text, x, y))
+        elif cmd == "LINE":
+            text = " ".join(parts[1:])
+            y = 32 * line_count
+            # Split the text into multiple lines if needed
+            if len(text) > 120:
+                # Find a space to split on
+                split_index = text.rfind(" ", 0, 120)
+                if split_index == -1:
+                    split_index = 120
+                line_text = text[:split_index]
+                rest_text = text[split_index:].strip()
+                commands.append(Text(line_text, 0, y))
+                line_count += 1
+                y = 32 * line_count
+                commands.append(Text(rest_text, 0, y))
+                line_count += 1
+            else:
+                commands.append(Text(text, 0, y))
+            line_count += 1
+        elif cmd == "IMAGE":
+            x = int(parts[1])
+            y = int(parts[2])
+            try:
+                sizex = int(parts[3])
+                path = " ".join(parts[4:])
+            except:
+                sizex = None
+                path = " ".join(parts[3:])
+            commands.append(Img(path, x, y, sizex=sizex))
+        elif cmd == "CLEAR":
+            line_count = 0
+            commands.append(Clear())
+        elif cmd == "PAUSE":
+            commands.append(Pause())
+        else:
+            raise Exception(f"Unknown command {line}")
+    except Exception as e:
+        print(f"Error on line {count}: {line}")
+        raise e
+
 with open("presentation.bin", "wb") as fp:
     for command in commands:
         command.emit(fp)

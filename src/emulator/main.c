@@ -9,9 +9,11 @@ int main(int argc, char **argv) {
     fprintf(stderr, "Usage: %s '0x<offset>:<binary file|RAM>:<ro,rw> ...] \n",
             argv[0]);
     fprintf(stderr,
-            "Example: %s 0x00000000:kernel.bin:rw 0x10000000:font.bin:rw\n", argv[0]);
-    fprintf(stderr, "Special filename 'RAM' allocates RAM of the "
-                    "specified size instead of loading a file. It must be rw\n");
+            "Example: %s 0x00000000:kernel.bin:rw 0x10000000:font.bin:rw\n",
+            argv[0]);
+    fprintf(stderr,
+            "Special filename 'RAM' allocates RAM of the "
+            "specified size instead of loading a file. It must be rw\n");
     fprintf(stderr, "You must specify at least one binary file to load\n");
     return 1;
   }
@@ -50,7 +52,8 @@ int main(int argc, char **argv) {
     } else if (strcmp(rw_ro_type, "rw") == 0) {
       read_only = false;
     } else {
-      fprintf(stderr, "Invalid argument, ro/rw specifier must be 'ro' or 'rw': %s\n",
+      fprintf(stderr,
+              "Invalid argument, ro/rw specifier must be 'ro' or 'rw': %s\n",
               arg);
       return 1;
     }
@@ -92,8 +95,8 @@ int main(int argc, char **argv) {
     return 1;
   }
   // Load the user specified binaries
-  for (int i = 0 ; i < num_binaries; i++) {
-    const char* filename = bin_list[i].filename;
+  for (int i = 0; i < num_binaries; i++) {
+    const char *filename = bin_list[i].filename;
     u32 offset = bin_list[i].offset;
     bool read_only = bin_list[i].read_only;
     if (strcmp(filename, "RAM") == 0) {
@@ -105,7 +108,8 @@ int main(int argc, char **argv) {
         return 1;
       }
       // Allocate RAM of the specified size
-      fprintf(stderr, "Allocating RAM of size 0x%X at offset 0x%X\n", offset, offset);
+      fprintf(stderr, "Allocating RAM of size 0x%X at offset 0x%X\n", offset,
+              offset);
       if (!emulator_register_region(emu, "RAM", offset, 0x10000, // 64KB RAM
                                     (u8 *)malloc(0x10000), false, true)) {
         fprintf(stderr, "Failed to allocate RAM region\n");
@@ -115,8 +119,8 @@ int main(int argc, char **argv) {
         return 1;
       }
     } else {
-      fprintf(stderr, "Loading binary file '%s' at offset 0x%X (%s)\n", filename,
-              offset, read_only ? "ro" : "rw");
+      fprintf(stderr, "Loading binary file '%s' at offset 0x%X (%s)\n",
+              filename, offset, read_only ? "ro" : "rw");
       if (!emulator_load_binary(emu, filename, offset, read_only)) {
         fprintf(stderr, "Failed to load binary file: %s\n", filename);
         framebuffer_free(fb);
@@ -140,10 +144,11 @@ int main(int argc, char **argv) {
     u16 prev_inst = emulator_read_mem_16(emu, state.pc - 2);
     u16 this_inst = emulator_read_mem_16(emu, state.pc);
     u16 next_inst = emulator_read_mem_16(emu, state.pc + 2);
-    fprintf(stderr, "   0x%08X: 0x%04X %s",  state.pc - 2, prev_inst,
+    fprintf(stderr, "   0x%08X: 0x%04X %s", state.pc - 2, prev_inst,
             inst_prev ? inst_prev : "???");
-    fprintf(stderr, "-> 0x%08X: 0x%04X %s", state.pc, this_inst,  inst_this ? inst_this : "???");
-    fprintf(stderr, "   0x%08X: 0x%04X %s", next_inst,  state.pc + 2,
+    fprintf(stderr, "-> 0x%08X: 0x%04X %s", state.pc, this_inst,
+            inst_this ? inst_this : "???");
+    fprintf(stderr, "   0x%08X: 0x%04X %s", next_inst, state.pc + 2,
             inst_next ? inst_next : "???");
     for (;;) {
       fprintf(stderr, "> ");
@@ -167,68 +172,8 @@ int main(int argc, char **argv) {
           *p++ = '\0';
         }
       }
-      if (argc == 0) {
-        // Step
-        if (!emulator_step(emu)) {
-          fprintf(stderr, "Emulator step failed\n");
-          running = false;
-        }
-        break;
-      } else if (strcmp(argv[0], "q") == 0 || strcmp(argv[0], "quit") == 0) {
-        running = false;
-      } else if (strcmp(argv[0], "r") == 0 || strcmp(argv[0], "run") == 0) {
-        int num = 1000000;
-        if (argc > 1) {
-          num = atoi(argv[1]);
-          if (num <= 0) {
-            fprintf(stderr, "Invalid instruction count: %s\n", argv[1]);
-            continue;
-          }
-        }
-        int ret = emulator_run(emu, num);
-        if (ret < 0) {
-          fprintf(stderr, "Emulator run failed\n");
-          running = false;
-        } else if (ret == 0) {
-          fprintf(stderr, "Emulator halted\n");
-          running = false;
-        } else {
-          fprintf(stderr, "Emulator ran %d instructions\n", ret);
-        }
-        break;
-      } else if (strcmp(argv[0], "m") == 0 || strcmp(argv[0], "mem") == 0) {
-        if (argc < 2) {
-          fprintf(stderr, "Usage: %s <address> [<count>]\n", argv[0]);
-          continue;
-        }
-        u32 address = (u32)strtol(argv[1], NULL, 0);
-        address &= ~0xF; // Align to 16 bytes
-        int count = 64; // Default to 64 bytes
-        if (argc > 2) {
-          count = atoi(argv[2]);
-          if (count <= 0 || count > 256) {
-            fprintf(stderr, "Invalid count: %s\n", argv[2]);
-            continue;
-          }
-        }
-        u32 end_address = address + count;
-        end_address = (end_address + 0xF) & ~0xF; // Align to 16 bytes
-        for (int i = 0; i < count; i += 16) {
-          for (int j = 0; j < 16; j += 4) {
-            u32 addr = address + i + j;
-            if (addr >= end_address) {
-              break;
-            }
-            u32 value = emulator_read_mem_32(emu, addr);
-            if (j == 0) {
-              fprintf(stderr, "0x%08X: %08X", addr, value);
-            } else {
-              fprintf(stderr, " %08X", value);
-            }
-          }
-          fprintf(stderr, "\n");
-        }
-      } else if (strcmp(argv[0], "c") == 0 || strcmp(argv[0], "continue") == 0) {
+      if (argc == 0 || strcmp(argv[0], "c") == 0 ||
+          strcmp(argv[0], "continue") == 0) {
         while (emulator_run(emu, 1000000) > 0) {
           // Do nothing, just keep stepping
           framebuffer_update(fb);
@@ -246,11 +191,74 @@ int main(int argc, char **argv) {
           }
         }
       } else {
-        fprintf(stderr, "Unknown command: %s\n", argv[0]);
+        if (strcmp(argv[0], "s") == 0 || strcmp(argv[0], "step") == 0) {
+          // Step
+          if (!emulator_step(emu)) {
+            fprintf(stderr, "Emulator step failed\n");
+            running = false;
+          }
+          break;
+        } else if (strcmp(argv[0], "q") == 0 || strcmp(argv[0], "quit") == 0) {
+          running = false;
+        } else if (strcmp(argv[0], "r") == 0 || strcmp(argv[0], "run") == 0) {
+          int num = 1000000;
+          if (argc > 1) {
+            num = atoi(argv[1]);
+            if (num <= 0) {
+              fprintf(stderr, "Invalid instruction count: %s\n", argv[1]);
+              continue;
+            }
+          }
+          int ret = emulator_run(emu, num);
+          if (ret < 0) {
+            fprintf(stderr, "Emulator run failed\n");
+            running = false;
+          } else if (ret == 0) {
+            fprintf(stderr, "Emulator halted\n");
+            running = false;
+          } else {
+            fprintf(stderr, "Emulator ran %d instructions\n", ret);
+          }
+          break;
+        } else if (strcmp(argv[0], "m") == 0 || strcmp(argv[0], "mem") == 0) {
+          if (argc < 2) {
+            fprintf(stderr, "Usage: %s <address> [<count>]\n", argv[0]);
+            continue;
+          }
+          u32 address = (u32)strtol(argv[1], NULL, 0);
+          address &= ~0xF; // Align to 16 bytes
+          int count = 64;  // Default to 64 bytes
+          if (argc > 2) {
+            count = atoi(argv[2]);
+            if (count <= 0 || count > 256) {
+              fprintf(stderr, "Invalid count: %s\n", argv[2]);
+              continue;
+            }
+          }
+          u32 end_address = address + count;
+          end_address = (end_address + 0xF) & ~0xF; // Align to 16 bytes
+          for (int i = 0; i < count; i += 16) {
+            for (int j = 0; j < 16; j += 4) {
+              u32 addr = address + i + j;
+              if (addr >= end_address) {
+                break;
+              }
+              u32 value = emulator_read_mem_32(emu, addr);
+              if (j == 0) {
+                fprintf(stderr, "0x%08X: %08X", addr, value);
+              } else {
+                fprintf(stderr, " %08X", value);
+              }
+            }
+            fprintf(stderr, "\n");
+          }
+        } else {
+          fprintf(stderr, "Unknown command: %s\n", argv[0]);
+        }
+        strcpy(last_line, line);
       }
-      strcpy(last_line, line);
     }
-outer_break:
+  outer_break:
     free(inst_prev);
     free(inst_this);
     free(inst_next);

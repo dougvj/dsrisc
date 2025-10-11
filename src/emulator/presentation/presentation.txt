@@ -1,7 +1,387 @@
-TEXT 10 10 Computer Architecture and its Evolution
-TEXT 10 300 The Motorola XC68000 Microprocessor from 1979
+LINE Computer Architecture and its Evolution
+IMAGE 100 100 500 ./alpha.jpg
 IMAGE 100 600 ./XC68000.agr.jpg
 IMAGE 1200 100 ./m68k.jpg
 PAUSE
 CLEAR
-TEXT 10 10 The Intel 4004 Microprocessor from 1971
+LINE About Me: Doug Johnson (dougvj on most platforms)
+IMAGE 100 300 1000 ./doug.jpg
+IMAGE 1200 500 700 ./doug2.jpg
+PAUSE
+LINE - Software Developer, Studied CS and CEE at USU (but didn't graduate ;( ).
+PAUSE
+LINE - Love Programming, but mostly low level and embedded, but don't mind some python (if it's strongly typed!)
+PAUSE
+LINE - Long time Linux User (See Below from 2007)
+PAUSE
+LINE - Huge Retro Tech and Computer History Enthusiast with a ridiculous collection
+PAUSE
+LINE - Non-tech hobbies include: Philosophy, History, Music, Long Distance Running, and my Animals
+PAUSE
+CLEAR
+IMAGE 100 500 500 ./Antikythera_Fragment_A_(Front).webp
+IMAGE 600 500 400 ./Antikythera_model_front_panel_Mogi_Vicentini_2007.JPG
+IMAGE 1100 400 600 ./babbage.jpg
+LINE What is a computer? What is 'architecture'?
+LINE
+PAUSE
+LINE - A machine that takes information as input to produce an output according to a program or set of instructions
+PAUSE
+Line - Requires: Input, Output, Storage (Temporary and Persistent), and Processing
+PAUSE
+LINE - What is Information? What is language? Symbols? What is 'processing', what are 'instructions'?
+LINE
+LINE - Humans use symbols and language to abstract reality, and we can build machines that work with these symbols. Math and Language
+LINE - We can come up with symbols humans understand that machines can also understand, like binary representation, wheel ratios, voltage levels
+PAUSE
+LINE
+LINE - Architecture - Greek, Arkhi-"Master" Tekton-"Builder"
+LINE - The design and construction of effective computer systems
+PAUSE
+TEXT  10 1000 Antikythera Mechanism
+TEXT  1000 1000 Babbage's Analytical Engine
+PAUSE
+CLEAR
+LINE Analog vs Digital, and binary representation
+LINE Mechanical vs Electronic
+IMAGE 100 200 1000 ./analog-digital.webp
+IMAGE 1100 100 ./Binary_1-7.PNG
+PAUSE
+CLEAR
+LINE Analog Mechanical - Wheels, Springs etc
+LINE Digital Mechanical - Relays, Switches, and Shafts
+LINE Analog Electronic - OpOmps, Vaccum Tubes
+LINE Digital Electronic - Transistors and Logic Gates
+LINE
+LINE Electronics won out due to speed and wear
+IMAGE 10 250 800 ./harvard_mark_1.JPG
+IMAGE 1000 250 800 ./eniac.jpg
+TEXT 10 1000 Digital won out for reliability and the ease of use of binary in physical signal representations (on/off)
+TEXT 10 900 Harvard Mark 1
+TEXT 1000 900 ENIAC
+PAUSE
+CLEAR
+LINE Logic Gates: The basis of a digital computer
+LINE Transistors: The basis of modern electronic digital computers (PMOS, NMOS, CMOS)
+IMAGE 50 100 900 ./gates.PNG
+IMAGE 950 100 900 ./ngates.PNG
+IMAGE 50 700 ./transistor-nand-gate.png
+IMAGE 800 620 700 ./cmos-nand.png
+TEXT 10 1032 NMOS Transistor NAND Gate
+TEXT 900 1032 CMOS Transistor NAND Gate
+TEXT 400 660 MOSFET
+IMAGE 350 720 ./mosfet-structure.webp
+PAUSE
+CLEAR
+LINE Building something useful: Adding numbers together
+IMAGE 100 100 ./nand.png
+IMAGE 900 100 ./Full-adder.png
+IMAGE 900 500 ./Full_Adder_using_NAND_gates.png
+IMAGE 50 300 ./2-bit-input-Binary-Adder-gate-values.png
+PAUSE
+TEXT 100 650 Chaining them together to add large numbers
+IMAGE 100 700 1000 ./8-bit_full_adder.png
+TEXT 1100 800 Can be done with any
+TEXT 1100 832 combination of inputs and outputs!
+TEXT 1100 864 Lots of complicated number crunching
+PAUSE
+CLEAR
+LINE Combinatorial and Sequential Logic and Finite State Machines
+LINE - Combinatorial Logic: Inputs propogate through the circuit until the output resolves. No state
+LINE - Sequential Logic: The circuit holds state, and has a signal for changing state, the 'clock'
+LINE - How do we hold state? We can still use gates!
+PAUSE
+IMAGE 100 200 300 ./Flip_flop_circuit.png
+IMAGE 700 200 1100 ./register.png
+PAUSE
+CLEAR
+LINE The Stoplight is a Finite State Machine
+IMAGE 100 100 600 ./trafficlights_state_diagram.png
+IMAGE 900 100 900 ./stoplight.webp
+PAUSE
+LINE Can have more inputs for more states and transition logic (traffic detections, emergency vehicles, time of day)
+PAUSE
+CLEAR
+LINE The Simplest Central Processing Unit (CPU):
+LINE - Arithemetic and Logic Unit (Fully Combinatoric)
+LINE - Registers to hold state between cycles (Sequential)
+LINE - Control Unit (Finite State Machine)
+LINE - Decoder (Combinatoric)
+LINE - Load Store Signals (Input/Output Bus)
+IMAGE 350 325 ./Hack_Computer_CPU_Block_Diagram.png
+PAUSE
+CLEAR
+IMAGE 350 325 ./Hack_Computer_CPU_Block_Diagram.png
+LINE Basic CPU Finite State Sequence:
+LINE
+LINE - Fetch an instruction from the memory using the program counter (PC)
+LINE - Decode the instruction into control signals
+LINE - - activate register load
+LINE - - select ALU input, Select ALU op, etc
+LINE - Perform any memory operations as required by the instruction
+LINE - Fetch next instruction after incrementing PC (or loading a new value base on the instruction)
+PAUSE
+CLEAR
+LINE CPU, Memory, Buses and IO
+IMAGE 100 100 ./Hack_Computer_Block_Diagram_2.png
+IMAGE 900 100 ./shared_bus.png
+TEXT 10 900 Harvard Architecture (Separate Data and Instructions)
+TEXT 500 1000 Von Neuman Architecture (Shared Data and Instruction Busses, Instructions are Data)
+TEXT 400 1032 Modified Harvard Architecture (Mixture of both)
+PAUSE
+IMAGE 1000 300 800 ./macmobo.jpg
+TEXT 800 940 Red: CPU Yellow: RAM Pink: Serial Comm Blue: Disk, Orange: Video Logic
+TEXT 800 972 PCB (Printed Circuit Board) traces are buses. Sky blue chip is clock
+PAUSE
+CLEAR
+LINE Hexadecimal
+IMAGE 100 100 ./hexadecimal-and-binary-numbering-systems-table.webp
+PAUSE
+CLEAR
+LINE What are instructions? Data that represent actions in a computer
+LINE The Instruction Set Architecture (ISA) Is the interface between hardware and software
+LINE Instructions are encoded as binary data
+LINE https://www.masswerk.at/6502/assembler.html
+LINE Assembly Language is a human readable form of the machine language and has a 1 to 1 correspondance
+LINE Instructions for control flow
+IMAGE 100 400 500 ./6502.webp
+IMAGE 1100 100 ./Machine_instructions.png
+PAUSE
+IMAGE 100 400 ./mario_code.png
+IMAGE 900 100 ./mario_code2.png
+PAUSE
+CLEAR
+LINE Instruction Set Architecture (ISA) Design Consideration
+LINE
+LINE Word Width (8-bit, 16-bit, 32-bit, 64-bit). Before ASCII, 36-bit.
+LINE Instruction Encoding Format, Addressability (byte oriented, word oriented)
+LINE Number of Registers (32 is common, sometimes fewer sometimes more).
+LINE Orthogonality and General Purpose vs Special Purpose Registers
+LINE 6502 was very simple, 3 registers. 8-bits. Single Opcode with possible immediates (Variable Length)
+LINE IBM 360 Big Mainframe, mid 60s 32-bit Architecture. CPU was in 7 cabinets, all in discrete logic
+IMAGE 10 256 ./ibm360.png
+IMAGE 800 256 ./full-size-pdp11.jpg
+TEXT 10 1000 PDP-11 was a so-called "minicomputer" 16-bit.
+PAUSE
+CLEAR
+LINE Semiconductors, Integrated Circuits, and the Microprocessor
+LINE
+LINE Integrated circuits will lead to such wonders as home computers ... automatic controls for automobiles, and personal portable communications equipment.
+LINE [They will be] more generally available throughout all of society, performing many functions that presently are done inadequately by other techniques or not done at all.
+LINE - Gordon Moore, "Cramming More Components onto Integrated Circuits" (Electronics Journal, April 19, 1965)
+LINE
+LINE Doping, Deposition, Etching, Photolithography. You literally grow transistors and interconnects
+LINE By the early 1970s, all of the Units required for a CPU could fit
+LINE on one IC, hence the "Microprocessor". Early ones were small and simple, but later ones rivaled minicomputers and mainframes
+IMAGE 100 500 ./mips-package.jpg
+IMAGE 680 500 ./Alpha_AXP_21064_diephoto1.jpg
+IMAGE 1200 450 600 ./12-inch_silicon_wafer.jpg
+PAUSE
+CLEAR
+LINE Mainframe to Minicomputer to Microcomputer
+IMAGE 10 32 300 ./vax.jpg
+IMAGE 500 32 300 ./microvax.jpg
+IMAGE 300 500 300 ./ibmxt370.jpg
+PAUSE
+CLEAR
+LINE The Microcomputer Revolution
+LINE The microprocessor lead to the a revoluion in microomputers in 70s and 80s
+LINE 8-bit (Apple II, Commodore 64, Atari Home computers (6502))
+LINE 16/32-bit 68000 (Apple Macintosh, Atari ST, Sun Microsystems, HP 9000)
+IMAGE 10 120 ./m68k.jpg
+IMAGE 600 120 ./sun.jpg
+PAUSE
+CLEAR
+LINE What to do with more transistors? Add more instructions! Add more Addressing modes!
+LINE Microcoding: Add code into silicon to implement instructions for programmers
+LINE Microcode ROM would issue control pulses, similar to Finite State Machine
+LINE Weird widths, like 83 bits, for each control line. Could have looping, etc
+IMAGE 100 130 ./m68kcode.png
+IMAGE 900 130 900 ./Motorola_68000_die.JPG
+PAUSE
+IMAGE 10 700 ./XC68000.agr.jpg
+PAUSE
+CLEAR
+LINE Compilers and the RISC Revolution
+LINE Compilers got really good, languages like C and OSs like Unix drove ISA decisions (byte addressability)
+LINE
+LINE IBM 801, Berkeley RISC and Stanford MIPS (Story time!)
+PAUSE
+LINE Power, SPARC, and MIPS, and later ARM
+PAUSE
+LINE CISC Complex Instruction Set Computer
+LINE - Lots of instructions, lots of addressing modes. VAX had polynomial solvers in hardware!
+LINE RISC: Reduced Instruction Set Computer: A Philosophy
+LINE - Very simple instructions
+LINE - Uniform Instruction Encoding
+LINE - Orthogonality
+LINE - Load/Store architecture
+LINE
+LINE The VAX people thought the idea was silly, first hardware ~1981 was 2-3x faster than any machine on the market
+LINE And in less silcon to boot!
+IMAGE 500 500 700 ./RISC-I_Gold_die_shot.jpg
+PAUSE
+CLEAR
+LINE RISC Assembly and Instruction Format
+IMAGE 100 100 ./mipsasmtable.jpg
+IMAGE 900 100 ./mips_assembly.png
+PAUSE 900 500 ./mips_instructions.gif
+CLEAR
+LINE The Classic RISC Pipeline
+LINE Instruction Fetch, Instruction Decode, Execute, Memory Access, and Write Back
+LINE Pipeline Hazards. Hardware or Software instruction scheduling?
+IMAGE 100 100 ./pipeline.png
+IMAGE 100 500 ./laundry.gif
+PAUSE
+CLEAR
+LINE Tangent: RISC and the death of hardware assisted high level language support
+LINE Symbolics LISP Machines, Intel i432
+LINE Tagged Pointers, Harware Lists and Objects
+IMAGE 100 100 900 ./lisp.jpg
+PAUSE
+IMAGE 500 50 ./lispmachine.png
+PAUSE
+CLEAR
+LINE Tangent 2: Vector Computers and Super Computers (Single instruction multiple data SIMD)
+IMAGE 100 32 1000 ./cray.jpg
+PAUSE
+CLEAR
+LINE Scalar, Vector, Superscalar and Multiple-Issue
+LINE Scalar: Classic CPU like we've discussed to this point
+LINE Vector: Cray-1, for example. (Modern x86 CPUs have AVX,SSE, ARM Has NEON, PowerPC has Altivec)
+LINE Superscalar and Muliple-Issue: More that 1 instruction at a time, pretends to be a classic CPU
+LINE
+IMAGE 100 300 ./Superscalarpipeline.png
+PAUSE
+CLEAR
+LINE The Memory Subsystem
+LINE Problem: Cpus get faster than memory response times. Bandwidth doesn't help
+LINE Solution? Caches! Off Die, then On Die, then On Die (Level 1) And off die (Level 2) and then a 3rd cache for muliple CPUs (Level 3)
+IMAGE 50 200 700 ./Ct1qe.png
+IMAGE 900 100 ./nehalem-die.png
+PAUSE
+CLEAR
+IMAGE 10 320 600 ./Alpha_21264.png
+LINE What do we do with more transistors? Part 2!
+LINE More techniques for superscalability and dealing with newer pipeline stalls
+LINE Cache misses means that pipeline stalls must be handled in hardware. We have more bandwidht but less latency
+LINE Lots of stalls for branching:
+PAUSE
+LINE - Out of Order Execution, Instruction reordering (Compiler can't know cache conditions ahead of time)
+PAUSE
+LINE - Speculative execution. When a branch (If statements) depends on data that isn't ready
+PAUSE
+LINE - Register renaming. There are more physical registers than those in the Instruction Set Architecture (So the CPU doesn't need to stall for reuse)
+PAUSE
+LINE - All modern CPUs, execpt for some embedded ones, are advanced, out of order, multiple issue, speculative cores, with renaming
+PAUSE
+LINE - These techniques collectively keep pipelines full, avoid stalls, and exploit instruction level parallelism with multiple ALUs, FPUs, and so forth
+PAUSE
+CLEAR
+LINE DEC Alpha 21264, One of the most advanced RISC Designs (Circa 2000)
+IMAGE 300 32 1000 ./alpha21264.png
+PAUSE
+CLEAR
+IMAGE 100 100 ./IBMPC.webp
+PAUSE
+LINE The IBM PC And its consquences have been a disaster for the human race
+LINE                                OR
+PAUSE
+LINE How I learned to stop worrying and love the x86
+IMAGE 800 300 800 ./IBMPCMotherboard.webp
+PAUSE
+CLEAR
+LINE The x86: The monster nobody could kill, not even Intel
+LINE - The ISA is super ugly. Not orthogonal. Wierd instruction formats. Segmented addressing (Eww, long pointers)
+IMAGE 300 64 1000 ./Intel_D8086_CS.jpg
+PAUSE
+IMAGE 400 64 900 ./KL_Intel_i386DX.jpg
+PAUSE
+CLEAR
+LINE Economics rules the day. Why x86 won:
+LINE - The PC was made cheaply with off the shelf components, therefore it was easily cloned
+LINE - IBM Didn't really believe in the PC product, they didn't want to use the 386 until competition forced them, thinking mini computers would win
+LINE - IBM Had their high end RISC machines based on Power
+LINE - Lots of players in the market, means lots price wars
+LINE - Compatibility or die, with software, with other industry players. This is still a problem for ARM today (Linux kernel device tree ugh)
+LINE - Intel had a silicon process lead and the volume to overspend on transitors culimating in the RISC killer:
+PAUSE
+IMAGE 1200 300 ./Ppro512K.jpg
+LINE
+LINE - Microcode was Reborn! But better
+PAUSE
+LINE - A large portion of the transitor budget spent on decoding.
+LINE - Complext variable length x86 instructions convert to microcode ops
+LINE - The uOPs could be analyzed, reordered, and issued in a wide pipeline,
+LINE just like in a RISC Design
+LINE - THe large PC Ecosystem could benefit from the RISC design philosophy
+LINE without moving to a RISC ISA
+LINE - Intel's state of the art process means that they could compete on clock
+LINE speed despite the complexity
+LINE - Modern Intel x86 is a very long running iteration on
+LINE this original design with some minor tangents (Atom, Netburst P4)
+LINE - In addition to breaking instructions down into smaller ops, you can
+LINE also use this technique to fuse together commonly bundled instructions
+LINE to be scheduled and executed together
+PAUSE
+IMAGE 1200 600 400 ./Athlon.jpg
+LINE
+LINE - DEC Disbanded the Alpha team and they went to AMD.
+LINE They leveraged their experience with alpha to make a similar internally
+LINE RISC Design
+LINE
+PAUSE
+CLEAR
+LINE Tangent3: VLIW alternative to Instruction Level Paralleism and Intel really wanted to kill the x86
+LINE VLIW: Very Large Instruction Word
+PAUSE
+LINE
+LINE Observation: Advanced RISC and x86 designs spend an enormous amont of time analyzing and scheduling instructions
+LINE RISC isn't reduced anymore, that's a lot of complexity.
+PAUSE
+LINE Solution? Let the compiler do it!
+LINE Intel Itanium: HP (WHich had their own RISC Design) Compaq (Who bought ALPHA) ditched their RISC to go all on
+PAUSE
+IMAGE 10 500 500 ./Intel_Itanium_9300_CPU_Top_with_cap.png
+PAUSE
+LINE
+LINE Design was enormously wide, all the budget that would normally go into decoding and reordering and scheduling went into more execution units
+LINE Each instruction was 128-bit wide! The compiler could explicitly schedule each unit.
+PAUSE
+LINE The problem? The compiler was impossible to build. AMD Released their own 64-bit extension to x86 which filled the high end that the end of RISC left and that Itanium was hoping to capture. RIP
+LINE VLIW Saw some success in GPUs where the workload is easier to schedule, but even GPUs switched to hardware scheduling
+PAUSE
+CLEAR
+LINE Modern Designs:
+LINE Or, What do we do with all these transistors? Part 3
+PAUSE
+LINE - Add more cores into the silicon.
+PAUSE
+LINE - Larger caches
+PAUSE
+LINE - Symmetric Multithreading to help keep the pipeline full (one core looks at two or more instruction streams)
+PAUSE
+LINE - Very large vector units (AVX512)
+PAUSE
+LINE - Integrated GPUs (which are mostly vector architectures, but can also be scalar. I could spend all day on GPU Architecture)
+PAUSE
+CLEAR
+LINE THe rebirth of RISC: The success of ARM, RISC-V, and Power
+PAUSE
+LINE The x86 Decode bottleneck is killer. If you have a 4-wide multiple issue, decoding 4 variable length instructions in parallel means you don't know where one starts before you finish decoding the first.
+LINE You have to spend silicon decoding instructions that may not actually be there and discard the result when the first decoder resolves.
+LINE Moore's law is dead, 5nm 3nm 2nm processes are "fake" and very expensive
+PAUSE
+LINE ARM, which has adopted many CISCY features over the years (It decodes into uOPs in many implementations) is still much easier to decode,
+LINE and the power budget on decoding is low. Dominates in mobile for this reason, but also means you can spend that budget on performance (Apple M-series
+PAUSE
+LINE Cloud vendors discovered ARM is cheaper to run and is very performant
+PAUSE
+LINE RISC-V is an iteration of the RISC design philosophy for the modern world, and is open source! Very beautiful crud-free architecture, not very dogmatic
+PAUSE
+CLEAR
+LINE This presentation is brought to you by Doug's very simple RISC implementation! Fits in 18mb of RAM!
+
+
+
+
